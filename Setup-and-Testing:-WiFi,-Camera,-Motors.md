@@ -42,16 +42,26 @@ On the laptop, open a new terminal and find the IP address of the laptop by runn
 gst-launch-1.0 -v udpsrc port=1234 \
  caps = "application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)H264, payload=(int)96" ! \
  rtph264depay ! decodebin ! videoconvert ! autovideosink
-``
+```
 
 ## Camera testing
 Check that the camera is plugged in before the JetBot starts. Then SSH into the JetBot and run the following:
 ```
 video-viewer csi://0 rtp://LAPTOPIP:1234 --input-flip=rotate-180
 ```
-You should see the camera feed on the laptop. If not, check [TROUBLESHOOTING]
+You should see the camera feed on the laptop.
 
 # Motors
-
-```cd ~/jetbot
-./setup.sh```
+**Run the setup script every time the JetBot is turned on:**
+```
+cd ~/jetbot
+./setup.sh
+```
+Then test:
+```
+cd ~/jetbot/jetbot
+python3 motor_test.py
+```
+If you ever find that the JetBot starts moving unexpectedly or incorrectly, make sure you ran setup.sh, and run motor_test.py.
+# Problems
+See the Troubleshooting page.
