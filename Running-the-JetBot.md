@@ -18,13 +18,11 @@ cd ~/jetbot
 ```
 Enter the JetBot's password as requested.
 ### Camera viewing (optional but recommended)
-If wanting to view the camera feed remotely, a separate computer (ideally a laptop) with GStreamer is needed. See [SETUP PAGE] for GStreamer installation instructions.
+If wanting to view the camera feed remotely, a separate computer (ideally a laptop) with GStreamer is needed. See the [[setup page | Setup and Testing: WiFi, Camera, Motors]] for GStreamer installation instructions.
 
 On the laptop, open a new terminal and find the IP address of the laptop by running ```ifconfig```. If that fails, run ```hostname -I``` instead. Note the IP address for later (referred to as LAPTOPIP in later commands on this page). Then, run the following:
 ```
-gst-launch-1.0 -v udpsrc port=1234 \
- caps = "application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)H264, payload=(int)96" ! \
- rtph264depay ! decodebin ! videoconvert ! autovideosink
+gst-launch-1.0 -v udpsrc port=1234  caps = "application/x-rtp, media=(string)video, clock-rate=(int)90000, encoding-name=(string)H264, payload=(int)96" !  rtph264depay ! decodebin ! videoconvert ! autovideosink
 ```
 If this is already running on the laptop, no action is needed, though sometimes it may help to stop GStreamer (CTRL+C) and then run the command again.
 
@@ -66,4 +64,4 @@ sudo python3 carfollowing.py --flip-method=rotate-180
 ```
 sudo python3 corridor.py --flip-method=rotate-180
 ```
-See [OTHER PAGES] for details on how to tune the vehicle.
+See [[Tuning the JetBot]] for details on how to tune the vehicle.
