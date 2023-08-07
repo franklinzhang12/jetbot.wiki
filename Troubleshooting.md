@@ -15,14 +15,20 @@ If none of the above solve the problem:
 # Motor issues
 Before proceeding, ensure that you've run the setup script and tested the motors: [[Motor setup | Setup-and-Testing:-WiFi,-Camera,-Motors#motors]].
 
-* **If one or both motors do not spin,** check that all the connections between the motor controller and the motors are good. Also check the connections between the motor controller and the Jetson Nano. You may also wish to check the voltage at various points while running motor_test.py to determine whether there is a good connection leading to the motor. If a connection has broken, some soldering is needed to fix it.
-
-* **If one or both motors spin the wrong direction:** check that the pin wiring is correct:
-  * Left Motor: Upper wire goes to OUT4, Lower wire goes to OUT3
+* **If one or both motors do not spin,** check that all the connections between the motor controller and the motors are good. Also check the connections between the motor controller and the Jetson Nano. You may also wish to check the voltage at various points while running motor_test.py to determine whether there is a good connection leading to the motor. If a connection has broken, some soldering may be needed to fix it.
+* **If one or both motors spins chaotically**: Restart the JetBot, run the setup script, and test again.
+* **If one or both motors consistently spins the wrong direction:** check that the pin wiring is correct:
+  * Left Motor: Upper wire goes to OUT4 (on motor controller), Lower wire goes to OUT3
   * Right Motor: Upper wire goes to OUT2, Lower wire goes to OUT1
-  * 
+  * Motor controller onnections to Jetson Nano pins:
+    * IN1 - 22
+    * IN2 - 32
+    * VCC - 5V
+    * GND - GND
+    * IN3 - 23
+    * IN4 - 33
 
-[ADD INFO ABOUT PIN WIRING]
+You may have to swap a pair of pins to get the motor to spin in the correct direction.
 
 # Camera issues
 Start by SSHing into the JetBot (or connecting to a mouse, monitor, or keyboard and opening a terminal):
