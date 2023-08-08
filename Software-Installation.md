@@ -9,8 +9,7 @@ Clone the repo and install necessary packages, including jetson-inference:
 ```
 cd ~
 git clone https://github.com/franklinzhang12/jetbot.git
-cd jetbot
-./install.sh
+./jetbot/install.sh
 source ~/.bashrc
 ```
 Cloning in the home directory is not required. However, if you choose not to, https://github.com/franklinzhang12/jetbot/blob/8753588be3d7fedfcfb8b98e016a127e6929420a/install.sh#L34C1-L34C70
