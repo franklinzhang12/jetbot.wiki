@@ -32,10 +32,10 @@ This is very convenient and the most common way to connect to the JetBot.
 GStreamer must be installed on another device (such as a laptop) to view the JetBot camera feed remotely.
 The installation instructions vary based on the laptop's operating system.
 ### Windows
-[TODO]
+Follow the documentation [[here | https://gstreamer.freedesktop.org/documentation/installing/on-windows.html?gi-language=c]]
 
 ### Mac
-[TODO]
+Follow the documentation [[here | https://gstreamer.freedesktop.org/documentation/installing/on-mac-osx.html?gi-language=c]]
 
 ### Linux
 GStreamer is included on Linux.
