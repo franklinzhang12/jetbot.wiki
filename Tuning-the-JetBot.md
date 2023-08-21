@@ -1,7 +1,7 @@
 If a program doesn't work quite right due to movement issues, some tuning may be useful. There is also some information provided about how the programs work.
 
 ## General
-If the JetBot seems to be missing objects, lowering its speed is recommended. You can adjust the speed of each motor for all programs as follows:
+If the JetBot seems to be failing to detect objects while moving, lowering its speed is recommended. You can adjust the speed of each motor for all programs as follows:
 1. Open ```~/jetbot/jetbot/robot.py```
 1. On the line where ```__init__``` is defined, set left_multiplier and right_multiplier (maximum is 1).
 
@@ -13,7 +13,7 @@ and replace ```Robot()``` with
 ```
 Robot(left_multiplier=0.7, right_multiplier=0.7)
 ```
-or whatever numbers are desired.
+or whatever numbers are desired. Note that this overrides any modifications made in robot.py.
 
 ## rf-signs-updated.py
 There is a lot going on here, and this is a messy program that needs cleaning up. We'll cover the tuning that might be needed for each separate part.
@@ -36,3 +36,15 @@ This comes right before the left turn in the code and uses analogous logic. One 
 
 ### Road following
 This runs on [[this function | https://github.com/franklinzhang12/jetbot/blob/8753588be3d7fedfcfb8b98e016a127e6929420a/src/rf-signs-updated.py#L27C1-L52]], applying the conditions to the given line to determine if it's valid to follow. These conditions may be tuned, along with the road following algorithm in lines 41-49 (particularly the speeds given). When the model misses a line, the robot [[moves forward a bit and looks again | https://github.com/franklinzhang12/jetbot/blob/8753588be3d7fedfcfb8b98e016a127e6929420a/src/rf-signs-updated.py#L130C11-L139]] a couple times before deciding to search for signs.
+
+## carfollowing.py
+Follows a car by determining its location within the image and turning to face the car if the car is toward one side. Stops if too close, speeds up if too far.
+
+Can tune:
+* ```slow_speed``` - the speed of the slower motor when turning
+* ```fast_speed``` - the speed of the faster motor when turning
+* ```speed_adjustment``` - global speed modifier
+* [[Distance thresholds for stopping / speeding up, as well as resulting modified speeds | https://github.com/franklinzhang12/jetbot/blob/8753588be3d7fedfcfb8b98e016a127e6929420a/src/carfollowing.py#L119-L129]]
+* [[Logic for when to turn when seeing a vehicle | https://github.com/franklinzhang12/jetbot/blob/8753588be3d7fedfcfb8b98e016a127e6929420a/src/carfollowing.py#L137-L157]] - currently turn left if middle of the vehicle is in the left 40% of the image, turn right if middle is in right 40% of image, and move straight otherwise.
+
+Note: the variable "left" refers to whether the car was last seen on the left side of the image. If it was, and the car is no longer found, the JetBot turns left to search for it. Otherwise, the JetBot turns right to search.
