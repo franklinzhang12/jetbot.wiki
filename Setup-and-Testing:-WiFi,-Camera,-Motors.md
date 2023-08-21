@@ -2,7 +2,7 @@
 
 1. Connect the Jetson Nano to a monitor, keyboard, and mouse.
 1. Turn on the Jetson Nano and login
-1. Open a terminal (keyboard shortcut: CTRL+ALT+T) and use the following command to connect to WiFi:
+1. Open a terminal (keyboard shortcut: Ctrl-Alt-T) and use the following command to connect to WiFi:
 ```
 sudo nmcli device wifi connect <SSID> password <PASSWORD>
 ```
@@ -36,6 +36,12 @@ Follow the documentation [[here | https://gstreamer.freedesktop.org/documentatio
 
 ### Mac
 Follow the documentation [[here | https://gstreamer.freedesktop.org/documentation/installing/on-mac-osx.html?gi-language=c]]
+
+To permanently add GStreamer to the path, open ```~/.zshrc``` (or ```~/.bashrc```, if using Bash) and add the following to the end:
+```
+export PATH=/Library/Frameworks/GStreamer.framework/Versions/1.0/bin:$PATH
+```
+Then open a new terminal (or run ```source ~/.zshrc``` in the current terminal).
 
 ### Linux
 GStreamer is included on Linux.
